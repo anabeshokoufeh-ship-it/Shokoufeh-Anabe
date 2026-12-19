@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saghi-red: #eb3335;
+  --color-saghi-red-dark: #c92224;
+  --color-saghi-red-deep: #a5181a;
+  --color-saghi-red-soft: #fdf2f2;
+  --color-saghi-charcoal: #1f2124;
+  --color-saghi-charcoal-soft: #2b2e33;
+  --color-saghi-ink: #181a1d;
+  --color-saghi-muted: #5c626b;
+  --color-saghi-border: #e6e8eb;
+  --color-saghi-surface: #f5f6f7;
+  --color-saghi-surface-alt: #f0f2f4;
+  --font-sans: "Yekan Bakh FaNum", "Yekan Bakh", "YekanBakh", "Vazirmatn", Tahoma, sans-serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+    font-family: "Yekan Bakh FaNum", "Yekan Bakh", "YekanBakh", "Vazirmatn", Tahoma, sans-serif;
+    font-feature-settings: "ss01" on, "tnum" on;
+  }
+
+  body {
+    font-family: "Yekan Bakh FaNum", "Yekan Bakh", "YekanBakh", "Vazirmatn", Tahoma, sans-serif;
+    font-feature-settings: "ss01" on, "tnum" on;
+    background-color: #ffffff;
+    color: #181a1d;
+    overflow-x: hidden;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .headline-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle architectural wave pattern inspired by reference hero */
+.hero-wave-bg {
+  background-color: #f4f5f6;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 85%, rgba(235, 51, 53, 0.045), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(31, 33, 36, 0.04), transparent 55%),
+    repeating-radial-gradient(
+      circle at 0% 100%,
+      transparent 0,
+      transparent 28px,
+      rgba(31, 33, 36, 0.025) 28px,
+      rgba(31, 33, 36, 0.025) 29px
+    );
+}
+
+.promo-card-wave {
+  background-color: #f4f5f6;
+  background-image: repeating-radial-gradient(
+    circle at 0% 100%,
+    transparent 0,
+    transparent 18px,
+    rgba(31, 33, 36, 0.022) 18px,
+    rgba(31, 33, 36, 0.022) 19px
+  );
+}
+
+/* Section heading short red underline matching reference */
+.section-heading-rule::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  background-color: #eb3335;
+  margin-top: 10px;
+}
+
+/* Smooth compositor-only motion keyframes */
+@keyframes saghiFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes saghiMediaZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes saghiDrawerIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes saghiOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-slide-text {
+  animation: saghiFadeSlideIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-slide-media {
+  animation: saghiMediaZoomIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-drawer-in {
+  animation: saghiDrawerIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-overlay-in {
+  animation: saghiOverlayIn 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide native scrollbar on horizontal touch tracks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

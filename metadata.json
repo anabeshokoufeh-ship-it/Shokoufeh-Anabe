@@ -1,0 +1,6 @@
+{
+  "name": "کلینیک سازه ساقی",
+  "description": "فروشگاه تخصصی تجهیزات کاشت میلگرد، کرگیری، برش بتن مسلح، چکش تخریب و چسب‌های اپوکسی هیلتی و فیشر — کلینیک سازه ساقی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
